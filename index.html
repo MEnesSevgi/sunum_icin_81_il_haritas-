@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>81 il</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Türkiye Haritası</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-simple-map-screenshoter/dist/leaflet-simple-map-screenshoter.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      height: 100vh;
+    }
+    #map {
+      flex: 1;
+      height: 100%;
+    }
+    #sidebar {
+      width: 300px;
+      background: #f0f0f0;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    button {
+      margin: 5px 0;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .leaflet-control-custom {
+      background-color: white;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="sidebar">
+    <h1>Türkiye Haritası</h1>
+    <div>
+      <label for="from-city-select">Hangi Şehirden:</label>
+      <select id="from-city-select">
+        <option value="" disabled selected>Şehir Seçin</option>
+<option value="adana" data-lat="36.98542" data-lng="35.32502">01 Adana</option>
+<option value="adiyaman" data-lat="37.76299" data-lng="38.27730">02 Adıyaman</option>
+<option value="afyonkarahisar" data-lat="38.75622" data-lng="30.53785">03 Afyonkarahisar</option>
+<option value="agri" data-lat="39.71899" data-lng="43.04766">04 Ağrı</option>
+<option value="amasya" data-lat="40.65631" data-lng="35.83707">05 Amasya</option>
+<option value="ankara" data-lat="39.94293" data-lng="32.86048">06 Ankara</option>
+<option value="antalya" data-lat="36.89613" data-lng="30.71308">07 Antalya</option>
+<option value="artvin" data-lat="41.18131" data-lng="41.82054">08 Artvin</option>
+<option value="aydin" data-lat="37.83804" data-lng="27.84557">09 Aydın</option>
+<option value="balikesir" data-lat="39.64488" data-lng="27.88536">10 Balıkesir</option>
+<option value="bilecik" data-lat="40.14296" data-lng="29.97916">11 Bilecik</option>
+<option value="bingol" data-lat="38.88472" data-lng="40.49639">12 Bingöl</option>
+<option value="bitlis" data-lat="38.40066" data-lng="42.10897">13 Bitlis</option>
+<option value="bolu" data-lat="40.73201" data-lng="31.60705">14 Bolu</option>
+<option value="burdur" data-lat="37.71829" data-lng="30.28225">15 Burdur</option>
+<option value="bursa" data-lat="40.18282" data-lng="29.06615">16 Bursa</option>
+<option value="canakkale" data-lat="40.14678" data-lng="26.40822">17 Çanakkale</option>
+<option value="cankiri" data-lat="40.60000" data-lng="33.61654">18 Çankırı</option>
+<option value="corum" data-lat="40.54985" data-lng="34.95369">19 Çorum</option>
+<option value="denizli" data-lat="37.78303" data-lng="29.09625">20 Denizli</option>
+<option value="diyarbakir" data-lat="37.91441" data-lng="40.23063">21 Diyarbakır</option>
+<option value="edirne" data-lat="41.67591" data-lng="26.55361">22 Edirne</option>
+<option value="elazig" data-lat="38.68097" data-lng="39.22640">23 Elâzığ</option>
+<option value="erzincan" data-lat="39.75000" data-lng="39.50000">24 Erzincan</option>
+<option value="erzurum" data-lat="39.90432" data-lng="41.26789">25 Erzurum</option>
+<option value="eskisehir" data-lat="39.78430" data-lng="30.51922">26 Eskişehir</option>
+<option value="gaziantep" data-lat="37.06293" data-lng="37.37816">27 Gaziantep</option>
+<option value="giresun" data-lat="40.91281" data-lng="38.38953">28 Giresun</option>
+<option value="gumushane" data-lat="40.46028" data-lng="39.48139">29 Gümüşhane</option>
+<option value="hakkari" data-lat="37.58333" data-lng="43.73333">30 Hakkâri</option>
+<option value="hatay" data-lat="36.20210" data-lng="36.16210">31 Hatay</option>
+<option value="isparta" data-lat="37.76360" data-lng="30.55890">32 Isparta</option>
+<option value="mersin" data-lat="36.80050" data-lng="34.64040">33 Mersin</option>
+<option value="istanbul" data-lat="41.00824" data-lng="28.97836">34 İstanbul</option>
+<option value="izmir" data-lat="38.41010" data-lng="27.12970">35 İzmir</option>
+<option value="kars" data-lat="40.60560" data-lng="43.10040">36 Kars</option>
+<option value="kastamonu" data-lat="41.37230" data-lng="33.77190">37 Kastamonu</option>
+<option value="kayseri" data-lat="38.72290" data-lng="35.48010">38 Kayseri</option>
+<option value="kirklareli" data-lat="41.73780" data-lng="27.22850">39 Kırklareli</option>
+<option value="kirsehir" data-lat="39.14800" data-lng="34.16400">40 Kırşehir</option>
+<option value="kocaeli" data-lat="40.77320" data-lng="29.95070">41 Kocaeli</option>
+<option value="konya" data-lat="37.87040" data-lng="32.51100">42 Konya</option>
+<option value="kutahya" data-lat="39.42170" data-lng="29.98790">43 Kütahya</option>
+<option value="malatya" data-lat="38.31430" data-lng="38.34750">44 Malatya</option>
+<option value="manisa" data-lat="38.62220" data-lng="27.42970">45 Manisa</option>
+<option value="kahramanmaras" data-lat="36.92830" data-lng="37.58940">46 Kahramanmaraş</option>
+<option value="mardin" data-lat="37.31360" data-lng="40.75840">47 Mardin</option>
+<option value="mugla" data-lat="37.21960" data-lng="28.36580">48 Muğla</option>
+<option value="mus" data-lat="38.73340" data-lng="41.48780">49 Muş</option>
+<option value="nevsehir" data-lat="38.62500" data-lng="34.71278">50 Nevşehir</option>
+<option value="nigde" data-lat="37.96530" data-lng="34.68510">51 Niğde</option>
+<option value="ordu" data-lat="40.98810" data-lng="37.87400">52 Ordu</option>
+<option value="rize" data-lat="41.02240" data-lng="40.52140">53 Rize</option>
+<option value="sakarya" data-lat="40.74890" data-lng="30.37930">54 Sakarya</option>
+<option value="samsun" data-lat="41.28710" data-lng="36.32340">55 Samsun</option>
+<option value="siirt" data-lat="37.92510" data-lng="41.94420">56 Siirt</option>
+<option value="sinop" data-lat="42.02690" data-lng="35.16000">57 Sinop</option>
+<option value="sivas" data-lat="39.75150" data-lng="37.01720">58 Sivas</option>
+<option value="tekirdag" data-lat="40.97920" data-lng="27.51440">59 Tekirdağ</option>
+<option value="tokat" data-lat="40.30630" data-lng="36.55590">60 Tokat</option>
+<option value="trabzon" data-lat="41.00610" data-lng="39.71910">61 Trabzon</option>
+<option value="tunceli" data-lat="39.10690" data-lng="39.54910">62 Tunceli</option>
+<option value="sanliurfa" data-lat="37.15120" data-lng="38.79220">63 Şanlıurfa</option>
+<option value="usak" data-lat="38.67160" data-lng="29.40560">64 Uşak</option>
+<option value="van" data-lat="38.49700" data-lng="43.38160">65 Van</option>
+<option value="yozgat" data-lat="39.82220" data-lng="34.80820">66 Yozgat</option>
+<option value="zonguldak" data-lat="41.45420" data-lng="31.79800">67 Zonguldak</option>
+<option value="aksaray" data-lat="38.36863" data-lng="34.02970">68 Aksaray</option>
+<option value="bayburt" data-lat="40.22840" data-lng="40.25870">69 Bayburt</option>
+<option value="karaman" data-lat="37.18140" data-lng="33.22190">70 Karaman</option>
+<option value="kirikkale" data-lat="39.84170" data-lng="33.51600">71 Kırıkkale</option>
+<option value="batman" data-lat="37.87830" data-lng="41.12350">72 Batman</option>
+<option value="sirnak" data-lat="37.52280" data-lng="42.46080">73 Şırnak</option>
+<option value="bartin" data-lat="41.63640" data-lng="32.33780">74 Bartın</option>
+<option value="ardahan" data-lat="41.11060" data-lng="42.70250">75 Ardahan</option>
+<option value="igdir" data-lat="39.91930" data-lng="44.04550">76 Iğdır</option>
+<option value="yalova" data-lat="40.65600" data-lng="29.27120">77 Yalova</option>
+<option value="karabuk" data-lat="41.19820" data-lng="32.62640">78 Karabük</option>
+<option value="kilis" data-lat="36.71760" data-lng="37.11390">79 Kilis</option>
+<option value="osmaniye" data-lat="36.24850" data-lng="37.07430">80 Osmaniye</option>
+<option value="duzce" data-lat="40.83930" data-lng="31.16390">81 Düzce</option>
+
+      </select>
+    </div>
+    <div>
+      <label for="city-select">Varış Şehri / Konu Kapsamındaki Şehir:</label>
+      <select id="city-select">
+        <option value="" disabled selected>Şehir Seçin</option>
+<option value="adana" data-lat="36.98542" data-lng="35.32502">01 Adana</option>
+<option value="adiyaman" data-lat="37.76299" data-lng="38.27730">02 Adıyaman</option>
+<option value="afyonkarahisar" data-lat="38.75622" data-lng="30.53785">03 Afyonkarahisar</option>
+<option value="agri" data-lat="39.71899" data-lng="43.04766">04 Ağrı</option>
+<option value="amasya" data-lat="40.65631" data-lng="35.83707">05 Amasya</option>
+<option value="ankara" data-lat="39.94293" data-lng="32.86048">06 Ankara</option>
+<option value="antalya" data-lat="36.89613" data-lng="30.71308">07 Antalya</option>
+<option value="artvin" data-lat="41.18131" data-lng="41.82054">08 Artvin</option>
+<option value="aydin" data-lat="37.83804" data-lng="27.84557">09 Aydın</option>
+<option value="balikesir" data-lat="39.64488" data-lng="27.88536">10 Balıkesir</option>
+<option value="bilecik" data-lat="40.14296" data-lng="29.97916">11 Bilecik</option>
+<option value="bingol" data-lat="38.88472" data-lng="40.49639">12 Bingöl</option>
+<option value="bitlis" data-lat="38.40066" data-lng="42.10897">13 Bitlis</option>
+<option value="bolu" data-lat="40.73201" data-lng="31.60705">14 Bolu</option>
+<option value="burdur" data-lat="37.71829" data-lng="30.28225">15 Burdur</option>
+<option value="bursa" data-lat="40.18282" data-lng="29.06615">16 Bursa</option>
+<option value="canakkale" data-lat="40.14678" data-lng="26.40822">17 Çanakkale</option>
+<option value="cankiri" data-lat="40.60000" data-lng="33.61654">18 Çankırı</option>
+<option value="corum" data-lat="40.54985" data-lng="34.95369">19 Çorum</option>
+<option value="denizli" data-lat="37.78303" data-lng="29.09625">20 Denizli</option>
+<option value="diyarbakir" data-lat="37.91441" data-lng="40.23063">21 Diyarbakır</option>
+<option value="edirne" data-lat="41.67591" data-lng="26.55361">22 Edirne</option>
+<option value="elazig" data-lat="38.68097" data-lng="39.22640">23 Elâzığ</option>
+<option value="erzincan" data-lat="39.75000" data-lng="39.50000">24 Erzincan</option>
+<option value="erzurum" data-lat="39.90432" data-lng="41.26789">25 Erzurum</option>
+<option value="eskisehir" data-lat="39.78430" data-lng="30.51922">26 Eskişehir</option>
+<option value="gaziantep" data-lat="37.06293" data-lng="37.37816">27 Gaziantep</option>
+<option value="giresun" data-lat="40.91281" data-lng="38.38953">28 Giresun</option>
+<option value="gumushane" data-lat="40.46028" data-lng="39.48139">29 Gümüşhane</option>
+<option value="hakkari" data-lat="37.58333" data-lng="43.73333">30 Hakkâri</option>
+<option value="hatay" data-lat="36.20210" data-lng="36.16210">31 Hatay</option>
+<option value="isparta" data-lat="37.76360" data-lng="30.55890">32 Isparta</option>
+<option value="mersin" data-lat="36.80050" data-lng="34.64040">33 Mersin</option>
+<option value="istanbul" data-lat="41.00824" data-lng="28.97836">34 İstanbul</option>
+<option value="izmir" data-lat="38.41010" data-lng="27.12970">35 İzmir</option>
+<option value="kars" data-lat="40.60560" data-lng="43.10040">36 Kars</option>
+<option value="kastamonu" data-lat="41.37230" data-lng="33.77190">37 Kastamonu</option>
+<option value="kayseri" data-lat="38.72290" data-lng="35.48010">38 Kayseri</option>
+<option value="kirklareli" data-lat="41.73780" data-lng="27.22850">39 Kırklareli</option>
+<option value="kirsehir" data-lat="39.14800" data-lng="34.16400">40 Kırşehir</option>
+<option value="kocaeli" data-lat="40.77320" data-lng="29.95070">41 Kocaeli</option>
+<option value="konya" data-lat="37.87040" data-lng="32.51100">42 Konya</option>
+<option value="kutahya" data-lat="39.42170" data-lng="29.98790">43 Kütahya</option>
+<option value="malatya" data-lat="38.31430" data-lng="38.34750">44 Malatya</option>
+<option value="manisa" data-lat="38.62220" data-lng="27.42970">45 Manisa</option>
+<option value="kahramanmaras" data-lat="36.92830" data-lng="37.58940">46 Kahramanmaraş</option>
+<option value="mardin" data-lat="37.31360" data-lng="40.75840">47 Mardin</option>
+<option value="mugla" data-lat="37.21960" data-lng="28.36580">48 Muğla</option>
+<option value="mus" data-lat="38.73340" data-lng="41.48780">49 Muş</option>
+<option value="nevsehir" data-lat="38.62500" data-lng="34.71278">50 Nevşehir</option>
+<option value="nigde" data-lat="37.96530" data-lng="34.68510">51 Niğde</option>
+<option value="ordu" data-lat="40.98810" data-lng="37.87400">52 Ordu</option>
+<option value="rize" data-lat="41.02240" data-lng="40.52140">53 Rize</option>
+<option value="sakarya" data-lat="40.74890" data-lng="30.37930">54 Sakarya</option>
+<option value="samsun" data-lat="41.28710" data-lng="36.32340">55 Samsun</option>
+<option value="siirt" data-lat="37.92510" data-lng="41.94420">56 Siirt</option>
+<option value="sinop" data-lat="42.02690" data-lng="35.16000">57 Sinop</option>
+<option value="sivas" data-lat="39.75150" data-lng="37.01720">58 Sivas</option>
+<option value="tekirdag" data-lat="40.97920" data-lng="27.51440">59 Tekirdağ</option>
+<option value="tokat" data-lat="40.30630" data-lng="36.55590">60 Tokat</option>
+<option value="trabzon" data-lat="41.00610" data-lng="39.71910">61 Trabzon</option>
+<option value="tunceli" data-lat="39.10690" data-lng="39.54910">62 Tunceli</option>
+<option value="sanliurfa" data-lat="37.15120" data-lng="38.79220">63 Şanlıurfa</option>
+<option value="usak" data-lat="38.67160" data-lng="29.40560">64 Uşak</option>
+<option value="van" data-lat="38.49700" data-lng="43.38160">65 Van</option>
+<option value="yozgat" data-lat="39.82220" data-lng="34.80820">66 Yozgat</option>
+<option value="zonguldak" data-lat="41.45420" data-lng="31.79800">67 Zonguldak</option>
+<option value="aksaray" data-lat="38.36863" data-lng="34.02970">68 Aksaray</option>
+<option value="bayburt" data-lat="40.22840" data-lng="40.25870">69 Bayburt</option>
+<option value="karaman" data-lat="37.18140" data-lng="33.22190">70 Karaman</option>
+<option value="kirikkale" data-lat="39.84170" data-lng="33.51600">71 Kırıkkale</option>
+<option value="batman" data-lat="37.87830" data-lng="41.12350">72 Batman</option>
+<option value="sirnak" data-lat="37.52280" data-lng="42.46080">73 Şırnak</option>
+<option value="bartin" data-lat="41.63640" data-lng="32.33780">74 Bartın</option>
+<option value="ardahan" data-lat="41.11060" data-lng="42.70250">75 Ardahan</option>
+<option value="igdir" data-lat="39.91930" data-lng="44.04550">76 Iğdır</option>
+<option value="yalova" data-lat="40.65600" data-lng="29.27120">77 Yalova</option>
+<option value="karabuk" data-lat="41.19820" data-lng="32.62640">78 Karabük</option>
+<option value="kilis" data-lat="36.71760" data-lng="37.11390">79 Kilis</option>
+<option value="osmaniye" data-lat="36.24850" data-lng="37.07430">80 Osmaniye</option>
+<option value="duzce" data-lat="40.83930" data-lng="31.16390">81 Düzce</option>
+      </select>
+    </div>
+    <div>
+      <label for="color-picker">Çizim Rengi:</label>
+      <input type="color" id="color-picker" value="#ff0000">
+    </div>
+    <div>
+      <label for="layer-select">Katman Seç:</label>
+      <select id="layer-select">
+        <option value="street" selected>OpenStreetMap</option>
+        <option value="cartoDB">CartoDB</option>
+        <option value="esriImagery">UYDU GÖRÜNTÜSÜ</option>
+        <option value="esriTopo">Topografik</option>
+        <option value="openStreetMapDark">OpenStreetMap Dark</option>
+      </select>
+    </div>
+    <button id="clear-route">Temizle</button>
+    <button id="save-route">Ekran Görüntüsü Al</button>
+    <button id="draw-route">Rotayı Çiz</button>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+  <script src="https://unpkg.com/leaflet-simple-map-screenshoter"></script>
+  <script src="https://unpkg.com/leaflet-draw/dist/leaflet.draw.js"></script>
+  <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
+  <script>
+    const map = L.map('map').setView([39.9334, 32.8597], 6);
+    const screenshoter = L.simpleMapScreenshoter().addTo(map);
+
+    const layers = {
+      street: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+      }),
+      cartoDB: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CartoDB</a>'
+      }),
+      esriImagery: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri'
+      }),
+      esriTopo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri'
+      }),
+      openStreetMapDark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CartoDB</a>'
+      })
+    };
+
+    let currentLayer = layers.street.addTo(map);
+    let routingControl;
+    let cityCircle;
+
+    document.getElementById('layer-select').addEventListener('change', function () {
+      const selectedLayerKey = this.value;
+      if (layers[selectedLayerKey]) {
+        map.removeLayer(currentLayer);
+        currentLayer = layers[selectedLayerKey].addTo(map);
+      }
+    });
+
+    document.getElementById("clear-route").addEventListener("click", () => {
+      if (routingControl) {
+        routingControl.remove();
+        routingControl = null;
+      }
+      if (cityCircle) {
+        map.removeLayer(cityCircle);
+        cityCircle = null;
+      }
+    });
+
+    document.getElementById("save-route").addEventListener("click", () => {
+      screenshoter.takeScreen('blob').then(blob => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "harita.png";
+        a.click();
+      });
+    });
+
+    document.getElementById("draw-route").addEventListener("click", () => {
+      const selectedCityOption = document.getElementById('city-select').options[document.getElementById('city-select').selectedIndex];
+      const fromCityOption = document.getElementById('from-city-select').options[document.getElementById('from-city-select').selectedIndex];
+
+      if (selectedCityOption && fromCityOption) {
+        const startLat = fromCityOption.getAttribute('data-lat');
+        const startLng = fromCityOption.getAttribute('data-lng');
+        const endLat = selectedCityOption.getAttribute('data-lat');
+        const endLng = selectedCityOption.getAttribute('data-lng');
+
+        if (routingControl) {
+          routingControl.remove();
+        }
+
+        routingControl = L.Routing.control({
+          waypoints: [
+            L.latLng(startLat, startLng),
+            L.latLng(endLat, endLng)
+          ],
+          routeWhileDragging: true,
+          geocoder: L.Control.Geocoder.nominatim()
+        }).addTo(map);
+
+        // Varış ili seçildiğinde çember çizme
+        drawCircle(endLat, endLng);
+      } else {
+        alert("Lütfen hem başlangıç hem de varış şehri seçin.");
+      }
+    });
+
+    document.getElementById('city-select').addEventListener('change', function() {
+      const selectedOption = this.options[this.selectedIndex];
+      const lat = selectedOption.getAttribute('data-lat');
+      const lng = selectedOption.getAttribute('data-lng');
+
+      // Varış ili seçildiğinde çember çizme
+      drawCircle(lat, lng);
+    });
+
+    function drawCircle(lat, lng) {
+      const selectedColor = document.getElementById('color-picker').value;
+
+      if (cityCircle) {
+        map.removeLayer(cityCircle);
+      }
+
+      cityCircle = L.circle([lat, lng], {
+        color: selectedColor,
+        radius: 50000,  // 50 km yarıçap
+        fillOpacity: 0.1
+      }).addTo(map);
+
+      map.setView([lat, lng], 6);
+    }
+
+    const drawnItems = new L.FeatureGroup();
+    map.addLayer(drawnItems);
+
+    const drawControl = new L.Control.Draw({
+      draw: {
+        polyline: { shapeOptions: { color: '#ff0000' } },
+        polygon: { shapeOptions: { color: '#ff0000' } },
+        circle: { shapeOptions: { color: '#ff0000' } },
+        rectangle: { shapeOptions: { color: '#ff0000' } },
+        marker: true,
+        circlemarker: false
+      },
+      edit: { featureGroup: drawnItems }
+    });
+    map.addControl(drawControl);
+
+    map.on(L.Draw.Event.CREATED, function (event) {
+      const layer = event.layer;
+      drawnItems.addLayer(layer);
+      if (layer.setStyle) {
+        layer.setStyle({ color: document.getElementById('color-picker').value });
+      }
+    });
+
+    let textAddingMode = false;
+
+    const textButton = L.control({ position: 'topleft' });
+    textButton.onAdd = function (map) {
+      const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+      div.title = "Yazı Ekle";
+      div.innerHTML = '🅰️';
+
+      div.onclick = function () {
+        textAddingMode = !textAddingMode;
+        div.style.backgroundColor = textAddingMode ? '#aaf' : 'white';
+        map.getContainer().style.cursor = textAddingMode ? 'crosshair' : '';
+      };
+      return div;
+    };
+    textButton.addTo(map);
+
+    map.on('click', function (e) {
+      if (!textAddingMode) return;
+
+      const userText = prompt("Haritaya eklemek istediğiniz yazıyı girin:");
+      if (userText) {
+        const textIcon = L.divIcon({
+          className: 'custom-text-label',
+          html: `<div style="font-weight: bold; cursor: move; user-select:none;">${userText}</div>`
+        });
+
+        const textMarker = L.marker(e.latlng, {
+          icon: textIcon,
+          draggable: true
+        }).addTo(drawnItems);
+
+        textMarker.on('dblclick', function () {
+          const newText = prompt("Yazıyı düzenleyin:", userText);
+          if (newText !== null && newText.trim() !== '') {
+            const newIcon = L.divIcon({
+              className: 'custom-text-label',
+              html: `<div style="font-weight: bold; cursor: move; user-select:none;">${newText}</div>`
+            });
+            textMarker.setIcon(newIcon);
+          }
+        });
+      }
+
+      textAddingMode = false;
+      const buttonDiv = document.querySelector('.leaflet-control-custom');
+      if (buttonDiv) {
+        buttonDiv.style.backgroundColor = 'white';
+      }
+      map.getContainer().style.cursor = '';
+    });
+  </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
